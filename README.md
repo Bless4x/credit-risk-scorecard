@@ -1,5 +1,7 @@
 # Credit risk scorecard
 
+**Try it live:** https://blessedmasai-credit-risk-demo.vercel.app (runs in your browser, no install).
+
 An explainable model that predicts whether a personal loan will default, built the way retail banks build
 application scorecards: clean the data, bin every feature with **Weight of Evidence (WoE)**, select features with
 **Information Value (IV)**, fit a **logistic regression**, turn it into a **points-based scorecard**, and give every
