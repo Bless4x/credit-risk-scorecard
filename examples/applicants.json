@@ -1,0 +1,8 @@
+[
+  {"person_income": 18000, "person_home_ownership": "RENT", "person_emp_length": 0.0, "loan_intent": "MEDICAL",
+   "loan_amnt": 6000, "loan_percent_income": 0.33, "cb_person_default_on_file": "Y", "cb_person_cred_hist_length": 2},
+  {"person_income": 52000, "person_home_ownership": "RENT", "person_emp_length": 4.0, "loan_intent": "EDUCATION",
+   "loan_amnt": 8000, "loan_percent_income": 0.15, "cb_person_default_on_file": "N", "cb_person_cred_hist_length": 4},
+  {"person_income": 95000, "person_home_ownership": "MORTGAGE", "person_emp_length": 9.0, "loan_intent": "VENTURE",
+   "loan_amnt": 7000, "loan_percent_income": 0.07, "cb_person_default_on_file": "N", "cb_person_cred_hist_length": 9}
+]

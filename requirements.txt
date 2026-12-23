@@ -1,0 +1,9 @@
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+scipy>=1.11
+statsmodels>=0.14.2
+matplotlib>=3.8
+pytest>=8.0
+# only needed for scripts/download_data.py
+kaggle>=1.8  # 1.8+ understands the newer KAGGLE_API_TOKEN / access_token login

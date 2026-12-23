@@ -1,0 +1,12 @@
+feature,label,iv,strength,bins,status,flag
+loan_percent_income,Loan amount as a share of income,0.8844163747490645,suspiciously strong,8,selected,IV > 0.5: checked for leakage
+loan_grade,Lender's internal loan grade,0.8538730981708416,suspiciously strong,4,excluded: lender-set,IV > 0.5: checked for leakage
+loan_int_rate,Interest rate set by the lender,0.685841274147462,suspiciously strong,11,excluded: lender-set,IV > 0.5: checked for leakage
+person_income,Annual income,0.47499077918342136,strong,10,selected,
+person_home_ownership,Home ownership status,0.3791795632149546,strong,3,selected,
+cb_person_default_on_file,Previous default on credit bureau file,0.15676567908410183,medium,2,selected,
+loan_intent,Purpose of the loan,0.08948245219164794,weak,6,selected,
+loan_amnt,Loan amount requested,0.0786168592834347,weak,6,selected,
+person_emp_length,Years in current employment,0.06869665672179849,weak,9,selected,
+person_age,Age,0.010701777015982565,not useful,4,excluded: protected,
+cb_person_cred_hist_length,Length of credit history (years),0.0037901618295227268,not useful,6,dropped: IV < 0.02,

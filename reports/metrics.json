@@ -1,0 +1,1083 @@
+{
+  "data": {
+    "raw_rows": 32581,
+    "clean_rows": 32409,
+    "cleaning_log": [
+      {
+        "step": "Load",
+        "reason": "Raw file as downloaded from Kaggle",
+        "rows_before": 32581,
+        "rows_removed": 0,
+        "rows_after": 32581,
+        "note": ""
+      },
+      {
+        "step": "Exact duplicates",
+        "reason": "Identical rows on every column. They add no information and, if one copy lands in training and the other in test, the test score is flattered.",
+        "rows_before": 32581,
+        "rows_removed": 165,
+        "rows_after": 32416,
+        "note": ""
+      },
+      {
+        "step": "Impossible age",
+        "reason": "Age above 100 years (e.g. 123, 144) is a data entry error.",
+        "rows_before": 32416,
+        "rows_removed": 5,
+        "rows_after": 32411,
+        "note": ""
+      },
+      {
+        "step": "Impossible employment length",
+        "reason": "Employment length longer than (age - 14), e.g. 123 years for a 22-year-old.",
+        "rows_before": 32411,
+        "rows_removed": 2,
+        "rows_after": 32409,
+        "note": ""
+      },
+      {
+        "step": "Credit history longer than age allows",
+        "reason": "Checked; no rows affected",
+        "rows_before": 32409,
+        "rows_removed": 0,
+        "rows_after": 32409,
+        "note": ""
+      },
+      {
+        "step": "loan_percent_income consistency",
+        "reason": "Compared the supplied loan_percent_income with loan_amnt / person_income.",
+        "rows_before": 32409,
+        "rows_removed": 0,
+        "rows_after": 32409,
+        "note": "374 rows differ by more than 1 percentage point (supplied value always lower). Kept as supplied: we cannot tell which field is wrong."
+      },
+      {
+        "step": "Missing person_emp_length",
+        "reason": "Kept. Missing values get their own bin in the WoE model and a train-median fill plus a 0/1 missing flag in the one-hot baseline. Whether missingness predicts default is checked on the training split only (see the missing-value check below).",
+        "rows_before": 32409,
+        "rows_removed": 0,
+        "rows_after": 32409,
+        "note": "887 missing (2.74%)."
+      },
+      {
+        "step": "Missing loan_int_rate",
+        "reason": "Kept. Only used by the comparison model, where missing values get their own bin. Checked on the training split only.",
+        "rows_before": 32409,
+        "rows_removed": 0,
+        "rows_after": 32409,
+        "note": "3094 missing (9.55%)."
+      },
+      {
+        "step": "Income outliers",
+        "reason": "Kept. Binning puts very high incomes in the top bin, so they cannot dominate the WoE model. The one-hot baseline caps income at the training 99.5th percentile and takes logs.",
+        "rows_before": 32409,
+        "rows_removed": 0,
+        "rows_after": 32409,
+        "note": "33 rows above the 99.9th percentile (643,104); maximum 2,039,784."
+      }
+    ],
+    "splits": [
+      {
+        "split": "train",
+        "rows": 19445,
+        "defaults": 4253,
+        "default_rate": 0.21871946515813834
+      },
+      {
+        "split": "validation",
+        "rows": 6482,
+        "defaults": 1418,
+        "default_rate": 0.218759642085776
+      },
+      {
+        "split": "test",
+        "rows": 6482,
+        "defaults": 1417,
+        "default_rate": 0.2186053687133601
+      }
+    ],
+    "missing_value_check_train": [
+      {
+        "feature": "person_emp_length",
+        "missing": 526,
+        "missing_share": 0.027050655695551557,
+        "default_rate_missing": 0.33460076045627374,
+        "default_rate_present": 0.21549764786722342
+      },
+      {
+        "feature": "loan_int_rate",
+        "missing": 1844,
+        "missing_share": 0.09483157624067884,
+        "default_rate_missing": 0.2077006507592191,
+        "default_rate_present": 0.2198738708027953
+      }
+    ]
+  },
+  "information_value": [
+    {
+      "feature": "loan_percent_income",
+      "label": "Loan amount as a share of income",
+      "iv": 0.8844163747490645,
+      "strength": "suspiciously strong",
+      "bins": 8,
+      "status": "selected",
+      "flag": "IV > 0.5: checked for leakage"
+    },
+    {
+      "feature": "loan_grade",
+      "label": "Lender's internal loan grade",
+      "iv": 0.8538730981708416,
+      "strength": "suspiciously strong",
+      "bins": 4,
+      "status": "excluded: lender-set",
+      "flag": "IV > 0.5: checked for leakage"
+    },
+    {
+      "feature": "loan_int_rate",
+      "label": "Interest rate set by the lender",
+      "iv": 0.685841274147462,
+      "strength": "suspiciously strong",
+      "bins": 11,
+      "status": "excluded: lender-set",
+      "flag": "IV > 0.5: checked for leakage"
+    },
+    {
+      "feature": "person_income",
+      "label": "Annual income",
+      "iv": 0.47499077918342136,
+      "strength": "strong",
+      "bins": 10,
+      "status": "selected",
+      "flag": ""
+    },
+    {
+      "feature": "person_home_ownership",
+      "label": "Home ownership status",
+      "iv": 0.3791795632149546,
+      "strength": "strong",
+      "bins": 3,
+      "status": "selected",
+      "flag": ""
+    },
+    {
+      "feature": "cb_person_default_on_file",
+      "label": "Previous default on credit bureau file",
+      "iv": 0.15676567908410183,
+      "strength": "medium",
+      "bins": 2,
+      "status": "selected",
+      "flag": ""
+    },
+    {
+      "feature": "loan_intent",
+      "label": "Purpose of the loan",
+      "iv": 0.08948245219164794,
+      "strength": "weak",
+      "bins": 6,
+      "status": "selected",
+      "flag": ""
+    },
+    {
+      "feature": "loan_amnt",
+      "label": "Loan amount requested",
+      "iv": 0.0786168592834347,
+      "strength": "weak",
+      "bins": 6,
+      "status": "selected",
+      "flag": ""
+    },
+    {
+      "feature": "person_emp_length",
+      "label": "Years in current employment",
+      "iv": 0.06869665672179849,
+      "strength": "weak",
+      "bins": 9,
+      "status": "selected",
+      "flag": ""
+    },
+    {
+      "feature": "person_age",
+      "label": "Age",
+      "iv": 0.010701777015982565,
+      "strength": "not useful",
+      "bins": 4,
+      "status": "excluded: protected",
+      "flag": ""
+    },
+    {
+      "feature": "cb_person_cred_hist_length",
+      "label": "Length of credit history (years)",
+      "iv": 0.0037901618295227268,
+      "strength": "not useful",
+      "bins": 6,
+      "status": "dropped: IV < 0.02",
+      "flag": ""
+    }
+  ],
+  "main_model": {
+    "features_considered": [
+      "loan_percent_income",
+      "person_income",
+      "person_home_ownership",
+      "cb_person_default_on_file",
+      "loan_intent",
+      "loan_amnt",
+      "person_emp_length"
+    ],
+    "features_final": [
+      "loan_percent_income",
+      "person_income",
+      "person_home_ownership",
+      "cb_person_default_on_file",
+      "loan_intent",
+      "loan_amnt",
+      "person_emp_length"
+    ],
+    "dropped_during_fit": [],
+    "coefficients": [
+      {
+        "term": "const",
+        "coefficient": -1.3033360668314493,
+        "std_error": 0.021324161574525925,
+        "z": -61.120155288469995,
+        "p_value": 0.0,
+        "ci_low": -1.3451306555180331,
+        "ci_high": -1.2615414781448655,
+        "odds_ratio": 0.2716241236234771
+      },
+      {
+        "term": "loan_percent_income",
+        "coefficient": 0.8368905329127947,
+        "std_error": 0.030082412318433543,
+        "z": 27.819927606004352,
+        "p_value": 2.490411460131833e-170,
+        "ci_low": 0.7779300882005808,
+        "ci_high": 0.8958509776250085,
+        "odds_ratio": 2.3091754965348743
+      },
+      {
+        "term": "person_income",
+        "coefficient": 0.7386152215012848,
+        "std_error": 0.041617959033196004,
+        "z": 17.747511859294644,
+        "p_value": 1.801610847277075e-70,
+        "ci_low": 0.6570455206861572,
+        "ci_high": 0.8201849223164124,
+        "odds_ratio": 2.0930351167269183
+      },
+      {
+        "term": "person_home_ownership",
+        "coefficient": 0.8826004187827919,
+        "std_error": 0.03497422386791842,
+        "z": 25.23573995854685,
+        "p_value": 1.6241923339008653e-140,
+        "ci_low": 0.8140521996144306,
+        "ci_high": 0.9511486379511532,
+        "odds_ratio": 2.4171772138338343
+      },
+      {
+        "term": "cb_person_default_on_file",
+        "coefficient": 1.129808078972766,
+        "std_error": 0.04964112456495902,
+        "z": 22.75951821950226,
+        "p_value": 1.1550801404334094e-114,
+        "ci_low": 1.0325132626733797,
+        "ci_high": 1.2271028952721523,
+        "odds_ratio": 3.0950624355578085
+      },
+      {
+        "term": "loan_intent",
+        "coefficient": 1.2513753195055437,
+        "std_error": 0.069909273859295,
+        "z": 17.899990236261957,
+        "p_value": 1.1794259459955143e-71,
+        "ci_low": 1.1143556605559781,
+        "ci_high": 1.3883949784551093,
+        "odds_ratio": 3.4951465967244886
+      },
+      {
+        "term": "loan_amnt",
+        "coefficient": 0.7680457337963008,
+        "std_error": 0.11385082474074575,
+        "z": 6.746070883063416,
+        "p_value": 1.519024313770051e-11,
+        "ci_low": 0.5449022176942574,
+        "ci_high": 0.9911892498983442,
+        "odds_ratio": 2.1555496171444926
+      },
+      {
+        "term": "person_emp_length",
+        "coefficient": 0.39479870965562647,
+        "std_error": 0.08196891623406886,
+        "z": 4.816444181453453,
+        "p_value": 1.461390204052217e-06,
+        "ci_low": 0.23414258598507093,
+        "ci_high": 0.555454833326182,
+        "odds_ratio": 1.4840854287859162
+      }
+    ],
+    "vif": [
+      {
+        "feature": "loan_percent_income",
+        "vif": 2.00829424204536
+      },
+      {
+        "feature": "person_income",
+        "vif": 1.8921949837498722
+      },
+      {
+        "feature": "person_home_ownership",
+        "vif": 1.0840224854468343
+      },
+      {
+        "feature": "cb_person_default_on_file",
+        "vif": 1.008557991407446
+      },
+      {
+        "feature": "loan_intent",
+        "vif": 1.0039506088054508
+      },
+      {
+        "feature": "loan_amnt",
+        "vif": 2.055627912711466
+      },
+      {
+        "feature": "person_emp_length",
+        "vif": 1.079573424062362
+      }
+    ],
+    "all_coefficients_positive": true,
+    "pseudo_r2": 0.2594061438040791,
+    "n_train": 19445
+  },
+  "comparison_model": {
+    "features_final": [
+      "loan_percent_income",
+      "person_income",
+      "person_home_ownership",
+      "loan_intent",
+      "person_emp_length",
+      "loan_grade",
+      "loan_int_rate"
+    ],
+    "dropped_during_fit": [
+      {
+        "feature": "cb_person_default_on_file",
+        "reason": "coefficient -0.0531 is not positive (sign flipped, usually because another correlated feature already carries the same information)"
+      },
+      {
+        "feature": "loan_amnt",
+        "reason": "p-value 0.3606 above 0.05"
+      }
+    ],
+    "coefficients": [
+      {
+        "term": "const",
+        "coefficient": -1.3575687886337928,
+        "std_error": 0.02367765054475427,
+        "z": -57.33545167700598,
+        "p_value": 0.0,
+        "ci_low": -1.4039761309400365,
+        "ci_high": -1.3111614463275492,
+        "odds_ratio": 0.2572855327006484
+      },
+      {
+        "term": "loan_percent_income",
+        "coefficient": 1.0312546463627181,
+        "std_error": 0.02440077317179256,
+        "z": 42.26319547754555,
+        "p_value": 0.0,
+        "ci_low": 0.9834300097510735,
+        "ci_high": 1.0790792829743627,
+        "odds_ratio": 2.8045823873139972
+      },
+      {
+        "term": "person_income",
+        "coefficient": 0.7038886589248273,
+        "std_error": 0.03487988992777898,
+        "z": 20.18035780451926,
+        "p_value": 1.4568784419663328e-90,
+        "ci_low": 0.6355253308816591,
+        "ci_high": 0.7722519869679956,
+        "odds_ratio": 2.0215987503139385
+      },
+      {
+        "term": "person_home_ownership",
+        "coefficient": 0.8906105470364465,
+        "std_error": 0.037926160093585806,
+        "z": 23.482750292642187,
+        "p_value": 6.121076202916189e-122,
+        "ci_low": 0.816276639181118,
+        "ci_high": 0.9649444548917749,
+        "odds_ratio": 2.436616866443036
+      },
+      {
+        "term": "loan_intent",
+        "coefficient": 1.4477054158416323,
+        "std_error": 0.07669591075317957,
+        "z": 18.875914004080265,
+        "p_value": 1.7998302124451722e-79,
+        "ci_low": 1.297384193003902,
+        "ci_high": 1.5980266386793625,
+        "odds_ratio": 4.253343654455167
+      },
+      {
+        "term": "person_emp_length",
+        "coefficient": 0.4668763965003802,
+        "std_error": 0.08955844964107387,
+        "z": 5.2130915438073675,
+        "p_value": 1.857191880051103e-07,
+        "ci_low": 0.2913450606926313,
+        "ci_high": 0.6424077323081292,
+        "odds_ratio": 1.5950042431260418
+      },
+      {
+        "term": "loan_grade",
+        "coefficient": 1.0627618821623817,
+        "std_error": 0.044716542793578395,
+        "z": 23.766637932371676,
+        "p_value": 7.394677862929466e-125,
+        "ci_low": 0.9751190687738239,
+        "ci_high": 1.1504046955509395,
+        "odds_ratio": 2.8943538245680265
+      },
+      {
+        "term": "loan_int_rate",
+        "coefficient": 0.1815333667237129,
+        "std_error": 0.05018522177406969,
+        "z": 3.617267400769159,
+        "p_value": 0.0002977296779216989,
+        "ci_low": 0.08317213949038098,
+        "ci_high": 0.2798945939570448,
+        "odds_ratio": 1.1990545445639498
+      }
+    ]
+  },
+  "baseline": {
+    "description": "sklearn LogisticRegression (L2, C=1.0) on one-hot categoricals, median-imputed + missing flags, income capped at train 99.5th pct and logged, standardised.",
+    "features": [
+      "person_income",
+      "person_emp_length",
+      "loan_amnt",
+      "loan_percent_income",
+      "cb_person_cred_hist_length",
+      "person_home_ownership",
+      "loan_intent",
+      "cb_person_default_on_file"
+    ]
+  },
+  "performance": {
+    "main_scorecard": {
+      "train": {
+        "auc": 0.8181836022696615,
+        "gini": 0.6363672045393229,
+        "ks": 0.4762361933409579,
+        "at_score": 519.0,
+        "brier": 0.11954439261156108,
+        "pr_auc": 0.660655941765818,
+        "rows": 19445,
+        "default_rate": 0.21871946515813834,
+        "auc_of_rounded_score": 0.8185895047661429,
+        "ks_of_exact_pd": 0.4755728756716908
+      },
+      "validation": {
+        "auc": 0.8160727455843064,
+        "gini": 0.6321454911686128,
+        "ks": 0.4731927798091342,
+        "at_score": 513.0,
+        "brier": 0.1211747267833513,
+        "pr_auc": 0.6505301662029445,
+        "rows": 6482,
+        "default_rate": 0.218759642085776,
+        "auc_of_rounded_score": 0.8163619214254997,
+        "ks_of_exact_pd": 0.4741233230168651
+      },
+      "test": {
+        "auc": 0.8124813556440933,
+        "gini": 0.6249627112881866,
+        "ks": 0.4730389202888909,
+        "at_score": 524.0,
+        "brier": 0.12091095948622607,
+        "pr_auc": 0.6529205497072742,
+        "rows": 6482,
+        "default_rate": 0.2186053687133601,
+        "auc_of_rounded_score": 0.812987409268779,
+        "ks_of_exact_pd": 0.4739084909584018
+      }
+    },
+    "with_lender_features": {
+      "train": {
+        "auc": 0.8754810747844937,
+        "gini": 0.7509621495689873,
+        "ks": 0.6135594185165828,
+        "at_pd": 0.26511273894541226,
+        "brier": 0.09869185936375251,
+        "pr_auc": 0.7473463844499841,
+        "rows": 19445,
+        "default_rate": 0.21871946515813834
+      },
+      "validation": {
+        "auc": 0.8759464189823016,
+        "gini": 0.7518928379646033,
+        "ks": 0.609723605549948,
+        "at_pd": 0.2574365299153055,
+        "brier": 0.10021507822319625,
+        "pr_auc": 0.7374887255918959,
+        "rows": 6482,
+        "default_rate": 0.218759642085776
+      },
+      "test": {
+        "auc": 0.8735962480693816,
+        "gini": 0.7471924961387633,
+        "ks": 0.6055417887853112,
+        "at_pd": 0.2808997825486598,
+        "brier": 0.0996448584445091,
+        "pr_auc": 0.7440997447992033,
+        "rows": 6482,
+        "default_rate": 0.2186053687133601
+      }
+    },
+    "onehot_baseline": {
+      "train": {
+        "auc": 0.8183095626703178,
+        "gini": 0.6366191253406357,
+        "ks": 0.4868769026776254,
+        "at_pd": 0.290667319771179,
+        "brier": 0.12106968030928424,
+        "pr_auc": 0.6464147776168663,
+        "rows": 19445,
+        "default_rate": 0.21871946515813834
+      },
+      "validation": {
+        "auc": 0.8192006909582729,
+        "gini": 0.6384013819165457,
+        "ks": 0.48080925229001087,
+        "at_pd": 0.306583462393179,
+        "brier": 0.1215266681943446,
+        "pr_auc": 0.6441994067648759,
+        "rows": 6482,
+        "default_rate": 0.218759642085776
+      },
+      "test": {
+        "auc": 0.8091504164980169,
+        "gini": 0.6183008329960338,
+        "ks": 0.4780841300217845,
+        "at_pd": 0.26591540330735947,
+        "brier": 0.12361200200660082,
+        "pr_auc": 0.6328352877511666,
+        "rows": 6482,
+        "default_rate": 0.2186053687133601
+      }
+    }
+  },
+  "stability": {
+    "psi_train_vs_validation": 0.0014239585355720645,
+    "psi_train_vs_test": 0.0018959249646293796
+  },
+  "scorecard": {
+    "base_score": 600,
+    "base_odds": 50,
+    "pdo": 20,
+    "factor": 28.85390081777927,
+    "offset": 487.1228762045055,
+    "test_score_min": 396,
+    "test_score_max": 628
+  },
+  "cutoff": {
+    "chosen": 537.0,
+    "chosen_on": "validation set",
+    "rule": "maximise profit with +1.0 per repaid loan and -5.0 per default (illustrative)",
+    "test": {
+      "cutoff": 537.0,
+      "approval_rate": 0.5556926874421475,
+      "approved": 3602.0,
+      "bad_rate_approved": 0.0846751804553026,
+      "bads_rejected_pct": 0.784756527875794,
+      "goods_rejected_pct": 0.3490621915103652,
+      "profit_units": 1772.0
+    },
+    "table_test": [
+      {
+        "cutoff": 520.0,
+        "approval_rate": 0.6880592409750077,
+        "approved": 4460,
+        "bad_rate_approved": 0.10246636771300448,
+        "bads_rejected_pct": 0.6774876499647142,
+        "goods_rejected_pct": 0.2096742349457058,
+        "profit_units": 1718.0
+      },
+      {
+        "cutoff": 530.0,
+        "approval_rate": 0.6107682813946312,
+        "approved": 3959,
+        "bad_rate_approved": 0.08992169739833292,
+        "bads_rejected_pct": 0.7487649964714185,
+        "goods_rejected_pct": 0.28864758144126357,
+        "profit_units": 1823.0
+      },
+      {
+        "cutoff": 537.0,
+        "approval_rate": 0.5556926874421475,
+        "approved": 3602,
+        "bad_rate_approved": 0.0846751804553026,
+        "bads_rejected_pct": 0.784756527875794,
+        "goods_rejected_pct": 0.3490621915103652,
+        "profit_units": 1772.0
+      },
+      {
+        "cutoff": 540.0,
+        "approval_rate": 0.5259179265658748,
+        "approved": 3409,
+        "bad_rate_approved": 0.08125550014667057,
+        "bads_rejected_pct": 0.8045165843330981,
+        "goods_rejected_pct": 0.3816386969397828,
+        "profit_units": 1747.0
+      },
+      {
+        "cutoff": 550.0,
+        "approval_rate": 0.42348040728170316,
+        "approved": 2745,
+        "bad_rate_approved": 0.07358834244080145,
+        "bads_rejected_pct": 0.8574453069865914,
+        "goods_rejected_pct": 0.4979269496544916,
+        "profit_units": 1533.0
+      },
+      {
+        "cutoff": 560.0,
+        "approval_rate": 0.3259796359148411,
+        "approved": 2113,
+        "bad_rate_approved": 0.06057737813535258,
+        "bads_rejected_pct": 0.9096683133380381,
+        "goods_rejected_pct": 0.6080947680157947,
+        "profit_units": 1345.0
+      },
+      {
+        "cutoff": 570.0,
+        "approval_rate": 0.2400493674791731,
+        "approved": 1556,
+        "bad_rate_approved": 0.04562982005141388,
+        "bads_rejected_pct": 0.949894142554693,
+        "goods_rejected_pct": 0.7068114511352419,
+        "profit_units": 1130.0
+      },
+      {
+        "cutoff": 580.0,
+        "approval_rate": 0.15473619253316878,
+        "approved": 1003,
+        "bad_rate_approved": 0.02991026919242273,
+        "bads_rejected_pct": 0.9788285109386027,
+        "goods_rejected_pct": 0.8078973346495557,
+        "profit_units": 823.0
+      },
+      {
+        "cutoff": 590.0,
+        "approval_rate": 0.08623881518049985,
+        "approved": 559,
+        "bad_rate_approved": 0.026833631484794274,
+        "bads_rejected_pct": 0.9894142554693013,
+        "goods_rejected_pct": 0.8925962487660415,
+        "profit_units": 469.0
+      },
+      {
+        "cutoff": 600.0,
+        "approval_rate": 0.040728170317803146,
+        "approved": 264,
+        "bad_rate_approved": 0.030303030303030304,
+        "bads_rejected_pct": 0.9943542695836274,
+        "goods_rejected_pct": 0.949457058242843,
+        "profit_units": 216.0
+      },
+      {
+        "cutoff": 610.0,
+        "approval_rate": 0.011261956186362235,
+        "approved": 73,
+        "bad_rate_approved": 0.0136986301369863,
+        "bads_rejected_pct": 0.9992942836979535,
+        "goods_rejected_pct": 0.9857847976307996,
+        "profit_units": 67.0
+      },
+      {
+        "cutoff": 620.0,
+        "approval_rate": 0.001697007096575131,
+        "approved": 11,
+        "bad_rate_approved": 0.0,
+        "bads_rejected_pct": 1.0,
+        "goods_rejected_pct": 0.9978282329713721,
+        "profit_units": 11.0
+      },
+      {
+        "cutoff": 630.0,
+        "approval_rate": 0.0,
+        "approved": 0,
+        "bad_rate_approved": null,
+        "bads_rejected_pct": 1.0,
+        "goods_rejected_pct": 1.0,
+        "profit_units": 0.0
+      },
+      {
+        "cutoff": 640.0,
+        "approval_rate": 0.0,
+        "approved": 0,
+        "bad_rate_approved": null,
+        "bads_rejected_pct": 1.0,
+        "goods_rejected_pct": 1.0,
+        "profit_units": 0.0
+      },
+      {
+        "cutoff": 650.0,
+        "approval_rate": 0.0,
+        "approved": 0,
+        "bad_rate_approved": null,
+        "bads_rejected_pct": 1.0,
+        "goods_rejected_pct": 1.0,
+        "profit_units": 0.0
+      },
+      {
+        "cutoff": 660.0,
+        "approval_rate": 0.0,
+        "approved": 0,
+        "bad_rate_approved": null,
+        "bads_rejected_pct": 1.0,
+        "goods_rejected_pct": 1.0,
+        "profit_units": 0.0
+      },
+      {
+        "cutoff": 670.0,
+        "approval_rate": 0.0,
+        "approved": 0,
+        "bad_rate_approved": null,
+        "bads_rejected_pct": 1.0,
+        "goods_rejected_pct": 1.0,
+        "profit_units": 0.0
+      },
+      {
+        "cutoff": 680.0,
+        "approval_rate": 0.0,
+        "approved": 0,
+        "bad_rate_approved": null,
+        "bads_rejected_pct": 1.0,
+        "goods_rejected_pct": 1.0,
+        "profit_units": 0.0
+      }
+    ]
+  },
+  "gains_test": [
+    {
+      "decile": 1,
+      "min_score": 396.0,
+      "max_score": 477.0,
+      "count": 648,
+      "bads": 532,
+      "goods": 116,
+      "bad_rate": 0.8209876543209876,
+      "cum_bads_pct": 0.37544107268877913,
+      "cum_goods_pct": 0.022902270483711747,
+      "ks": 0.3525388022050674,
+      "lift": 3.7555694956306573
+    },
+    {
+      "decile": 2,
+      "min_score": 477.0,
+      "max_score": 502.0,
+      "count": 648,
+      "bads": 246,
+      "goods": 402,
+      "bad_rate": 0.37962962962962965,
+      "cum_bads_pct": 0.5490472829922372,
+      "cum_goods_pct": 0.10227048371174728,
+      "ks": 0.44677679928048986,
+      "lift": 1.7365979246713192
+    },
+    {
+      "decile": 3,
+      "min_score": 502.0,
+      "max_score": 517.0,
+      "count": 648,
+      "bads": 165,
+      "goods": 483,
+      "bad_rate": 0.25462962962962965,
+      "cum_bads_pct": 0.6654904728299224,
+      "cum_goods_pct": 0.19763079960513327,
+      "ks": 0.46785967322478905,
+      "lift": 1.16479129093808
+    },
+    {
+      "decile": 4,
+      "min_score": 517.0,
+      "max_score": 531.0,
+      "count": 648,
+      "bads": 129,
+      "goods": 519,
+      "bad_rate": 0.19907407407407407,
+      "cum_bads_pct": 0.7565278757939309,
+      "cum_goods_pct": 0.30009871668311944,
+      "ks": 0.45642915911081144,
+      "lift": 0.9106550092788624
+    },
+    {
+      "decile": 5,
+      "min_score": 531.0,
+      "max_score": 542.0,
+      "count": 649,
+      "bads": 91,
+      "goods": 558,
+      "bad_rate": 0.14021571648690292,
+      "cum_bads_pct": 0.8207480592801694,
+      "cum_goods_pct": 0.4102665350444225,
+      "ks": 0.41048152423574685,
+      "lift": 0.6414102147269617
+    },
+    {
+      "decile": 6,
+      "min_score": 542.0,
+      "max_score": 552.0,
+      "count": 648,
+      "bads": 74,
+      "goods": 574,
+      "bad_rate": 0.11419753086419752,
+      "cum_bads_pct": 0.8729710656316161,
+      "cum_goods_pct": 0.5235932872655479,
+      "ks": 0.3493777783660682,
+      "lift": 0.5223912456328358
+    },
+    {
+      "decile": 7,
+      "min_score": 552.0,
+      "max_score": 563.0,
+      "count": 648,
+      "bads": 65,
+      "goods": 583,
+      "bad_rate": 0.10030864197530864,
+      "cum_bads_pct": 0.9188426252646437,
+      "cum_goods_pct": 0.6386969397828233,
+      "ks": 0.2801456854818204,
+      "lift": 0.4588571752180315
+    },
+    {
+      "decile": 8,
+      "min_score": 563.0,
+      "max_score": 574.0,
+      "count": 648,
+      "bads": 65,
+      "goods": 583,
+      "bad_rate": 0.10030864197530864,
+      "cum_bads_pct": 0.9647141848976711,
+      "cum_goods_pct": 0.7538005923000988,
+      "ks": 0.21091359259757236,
+      "lift": 0.4588571752180315
+    },
+    {
+      "decile": 9,
+      "min_score": 574.0,
+      "max_score": 587.0,
+      "count": 648,
+      "bads": 33,
+      "goods": 615,
+      "bad_rate": 0.05092592592592592,
+      "cum_bads_pct": 0.9880028228652082,
+      "cum_goods_pct": 0.8752221125370188,
+      "ks": 0.11278071032818948,
+      "lift": 0.23295825818761595
+    },
+    {
+      "decile": 10,
+      "min_score": 587.0,
+      "max_score": 628.0,
+      "count": 649,
+      "bads": 17,
+      "goods": 632,
+      "bad_rate": 0.026194144838212634,
+      "cum_bads_pct": 1.0,
+      "cum_goods_pct": 1.0,
+      "ks": 0.0,
+      "lift": 0.11982388626767415
+    }
+  ],
+  "calibration_test": [
+    {
+      "decile": 1,
+      "count": 648,
+      "predicted_pd": 0.021467954485422835,
+      "actual_default_rate": 0.026234567901234566
+    },
+    {
+      "decile": 2,
+      "count": 648,
+      "predicted_pd": 0.03874948216131777,
+      "actual_default_rate": 0.05092592592592592
+    },
+    {
+      "decile": 3,
+      "count": 648,
+      "predicted_pd": 0.0573577454965937,
+      "actual_default_rate": 0.09722222222222222
+    },
+    {
+      "decile": 4,
+      "count": 648,
+      "predicted_pd": 0.0827079925474151,
+      "actual_default_rate": 0.10493827160493827
+    },
+    {
+      "decile": 5,
+      "count": 649,
+      "predicted_pd": 0.11331259228686763,
+      "actual_default_rate": 0.1140215716486903
+    },
+    {
+      "decile": 6,
+      "count": 648,
+      "predicted_pd": 0.15351445797705401,
+      "actual_default_rate": 0.13580246913580246
+    },
+    {
+      "decile": 7,
+      "count": 648,
+      "predicted_pd": 0.21785743430803742,
+      "actual_default_rate": 0.2021604938271605
+    },
+    {
+      "decile": 8,
+      "count": 648,
+      "predicted_pd": 0.3097704444561508,
+      "actual_default_rate": 0.25617283950617287
+    },
+    {
+      "decile": 9,
+      "count": 648,
+      "predicted_pd": 0.4667042028629294,
+      "actual_default_rate": 0.37808641975308643
+    },
+    {
+      "decile": 10,
+      "count": 649,
+      "predicted_pd": 0.7476814538684645,
+      "actual_default_rate": 0.8197226502311248
+    }
+  ],
+  "examples": [
+    {
+      "inputs": {
+        "loan_percent_income": 0.22,
+        "person_income": 45000,
+        "person_home_ownership": "RENT",
+        "cb_person_default_on_file": "Y",
+        "loan_intent": "MEDICAL",
+        "loan_amnt": 10000,
+        "person_emp_length": null
+      },
+      "actual_outcome": 0,
+      "score": 477,
+      "probability_of_default": 0.5927476237461642,
+      "decision": "DECLINE",
+      "reasons": [
+        {
+          "feature": "person_home_ownership",
+          "description": "Home ownership status",
+          "applicant_bin": "RENT + OTHER",
+          "points": 62,
+          "max_points": 106,
+          "points_lost": 44
+        },
+        {
+          "feature": "cb_person_default_on_file",
+          "description": "Previous default on credit bureau file",
+          "applicant_bin": "Y",
+          "points": 50,
+          "max_points": 82,
+          "points_lost": 32
+        },
+        {
+          "feature": "loan_intent",
+          "description": "Purpose of the loan",
+          "applicant_bin": "MEDICAL",
+          "points": 66,
+          "max_points": 90,
+          "points_lost": 24
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "loan_percent_income": 0.2,
+        "person_income": 50000,
+        "person_home_ownership": "MORTGAGE",
+        "cb_person_default_on_file": "Y",
+        "loan_intent": "EDUCATION",
+        "loan_amnt": 10000,
+        "person_emp_length": 10.0
+      },
+      "actual_outcome": 0,
+      "score": 542,
+      "probability_of_default": 0.12949612855571513,
+      "decision": "APPROVE",
+      "reasons": [
+        {
+          "feature": "cb_person_default_on_file",
+          "description": "Previous default on credit bureau file",
+          "applicant_bin": "Y",
+          "points": 50,
+          "max_points": 82,
+          "points_lost": 32
+        },
+        {
+          "feature": "person_income",
+          "description": "Annual income",
+          "applicant_bin": "(48996, 55000]",
+          "points": 77,
+          "max_points": 97,
+          "points_lost": 20
+        },
+        {
+          "feature": "loan_percent_income",
+          "description": "Loan amount as a share of income",
+          "applicant_bin": "(0.15, 0.21]",
+          "points": 81,
+          "max_points": 97,
+          "points_lost": 16
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "loan_percent_income": 0.12,
+        "person_income": 74360,
+        "person_home_ownership": "OWN",
+        "cb_person_default_on_file": "N",
+        "loan_intent": "MEDICAL",
+        "loan_amnt": 8725,
+        "person_emp_length": 7.0
+      },
+      "actual_outcome": 0,
+      "score": 587,
+      "probability_of_default": 0.031297696410725176,
+      "decision": "APPROVE",
+      "reasons": [
+        {
+          "feature": "loan_intent",
+          "description": "Purpose of the loan",
+          "applicant_bin": "MEDICAL",
+          "points": 66,
+          "max_points": 90,
+          "points_lost": 24
+        },
+        {
+          "feature": "person_income",
+          "description": "Annual income",
+          "applicant_bin": "(73000, 85636.8]",
+          "points": 88,
+          "max_points": 97,
+          "points_lost": 9
+        },
+        {
+          "feature": "loan_percent_income",
+          "description": "Loan amount as a share of income",
+          "applicant_bin": "(0.08, 0.12]",
+          "points": 90,
+          "max_points": 97,
+          "points_lost": 7
+        }
+      ]
+    }
+  ]
+}

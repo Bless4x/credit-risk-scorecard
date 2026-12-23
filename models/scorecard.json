@@ -1,0 +1,589 @@
+{
+ "description": "Applicant-only WoE logistic regression scorecard (no age, no lender grade or rate).",
+ "features": [
+  "loan_percent_income",
+  "person_income",
+  "person_home_ownership",
+  "cb_person_default_on_file",
+  "loan_intent",
+  "loan_amnt",
+  "person_emp_length"
+ ],
+ "coefficients": {
+  "loan_percent_income": 0.8368905329127947,
+  "person_income": 0.7386152215012848,
+  "person_home_ownership": 0.8826004187827919,
+  "cb_person_default_on_file": 1.129808078972766,
+  "loan_intent": 1.2513753195055437,
+  "loan_amnt": 0.7680457337963008,
+  "person_emp_length": 0.39479870965562647
+ },
+ "intercept": -1.3033360668314493,
+ "scaling": {
+  "base_score": 600,
+  "base_odds": 50,
+  "pdo": 20,
+  "factor": 28.85390081777927,
+  "offset": 487.1228762045055
+ },
+ "cutoff": 537.0,
+ "binnings": {
+  "loan_percent_income": {
+   "feature": "loan_percent_income",
+   "kind": "numeric",
+   "edges": [
+    0.05,
+    0.08,
+    0.12,
+    0.15,
+    0.21,
+    0.25,
+    0.32
+   ],
+   "groups": {},
+   "woe": {
+    "<= 0.05": -0.9311531549155924,
+    "(0.05, 0.08]": -0.7464683383121263,
+    "(0.08, 0.12]": -0.6172520440043857,
+    "(0.12, 0.15]": -0.6081822752912736,
+    "(0.15, 0.21]": -0.24258269415349296,
+    "(0.21, 0.25]": -0.12281537355860218,
+    "(0.25, 0.32]": 0.6739204716905955,
+    "> 0.32": 2.1809962204667785
+   }
+  },
+  "person_income": {
+   "feature": "person_income",
+   "kind": "numeric",
+   "edges": [
+    28800.0,
+    35000.0,
+    42000.0,
+    48996.0,
+    55000.0,
+    63000.0,
+    73000.0,
+    85636.80000000015,
+    110000.0
+   ],
+   "groups": {},
+   "woe": {
+    "<= 28800": 1.159533013051759,
+    "(28800, 35000]": 0.8847147015330832,
+    "(35000, 42000]": 0.09686020824651917,
+    "(42000, 48996]": 0.017203518978336444,
+    "(48996, 55000]": -0.11030864443231253,
+    "(55000, 63000]": -0.26992714947233193,
+    "(63000, 73000]": -0.46521907882543667,
+    "(73000, 85636.8]": -0.6273441808250235,
+    "(85636.8, 110000]": -0.9445412919690711,
+    "> 110000": -1.02343986048242
+   }
+  },
+  "person_home_ownership": {
+   "feature": "person_home_ownership",
+   "kind": "categorical",
+   "edges": [],
+   "groups": {
+    "MORTGAGE": "MORTGAGE",
+    "OTHER": "RENT + OTHER",
+    "OWN": "OWN",
+    "RENT": "RENT + OTHER"
+   },
+   "woe": {
+    "OWN": -1.2051154253279093,
+    "MORTGAGE": -0.6699315236401852,
+    "RENT + OTHER": 0.5072785184673356
+   }
+  },
+  "cb_person_default_on_file": {
+   "feature": "cb_person_default_on_file",
+   "kind": "categorical",
+   "edges": [],
+   "groups": {
+    "N": "N",
+    "Y": "Y"
+   },
+   "woe": {
+    "N": -0.20966716587743664,
+    "Y": 0.7569465025933754
+   }
+  },
+  "loan_intent": {
+   "feature": "loan_intent",
+   "kind": "categorical",
+   "edges": [],
+   "groups": {
+    "DEBTCONSOLIDATION": "DEBTCONSOLIDATION",
+    "EDUCATION": "EDUCATION",
+    "HOMEIMPROVEMENT": "HOMEIMPROVEMENT",
+    "MEDICAL": "MEDICAL",
+    "PERSONAL": "PERSONAL",
+    "VENTURE": "VENTURE"
+   },
+   "woe": {
+    "VENTURE": -0.4202944246667775,
+    "EDUCATION": -0.30303850789342324,
+    "PERSONAL": -0.13658187886746692,
+    "MEDICAL": 0.26015757642228027,
+    "HOMEIMPROVEMENT": 0.2814905542068174,
+    "DEBTCONSOLIDATION": 0.3337752407867295
+   }
+  },
+  "loan_amnt": {
+   "feature": "loan_amnt",
+   "kind": "numeric",
+   "edges": [
+    8000.0,
+    10000.0,
+    12000.0,
+    14500.0,
+    18695.000000000164
+   ],
+   "groups": {},
+   "woe": {
+    "<= 8000": -0.19466736620005176,
+    "(8000, 10000]": -0.11916405475115811,
+    "(10000, 12000]": -0.07729878194881727,
+    "(12000, 14500]": 0.22512651602687608,
+    "(14500, 18695]": 0.3280098879390322,
+    "> 18695": 0.6095295242435604
+   }
+  },
+  "person_emp_length": {
+   "feature": "person_emp_length",
+   "kind": "numeric",
+   "edges": [
+    0.0,
+    1.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0
+   ],
+   "groups": {},
+   "woe": {
+    "<= 0": 0.3761617667432854,
+    "(0, 1]": 0.258910453644415,
+    "(1, 2]": 0.17394999637699446,
+    "(2, 4]": -0.06956194024544346,
+    "(4, 6]": -0.1856748057989402,
+    "(6, 8]": -0.20934900292182207,
+    "(8, 10]": -0.2805947050726141,
+    "> 10": -0.3873567346131684,
+    "Missing": 0.587104527137195
+   }
+  }
+ },
+ "points_table": [
+  {
+   "feature": "loan_percent_income",
+   "bin": "<= 0.05",
+   "woe": -0.9311531549155924,
+   "coefficient": 0.8368905329127947,
+   "points_exact": 97.44638847074798,
+   "points": 97
+  },
+  {
+   "feature": "loan_percent_income",
+   "bin": "(0.05, 0.08]",
+   "woe": -0.7464683383121263,
+   "coefficient": 0.8368905329127947,
+   "points_exact": 92.98670143968144,
+   "points": 93
+  },
+  {
+   "feature": "loan_percent_income",
+   "bin": "(0.08, 0.12]",
+   "woe": -0.6172520440043857,
+   "coefficient": 0.8368905329127947,
+   "points_exact": 89.8664436809508,
+   "points": 90
+  },
+  {
+   "feature": "loan_percent_income",
+   "bin": "(0.12, 0.15]",
+   "woe": -0.6081822752912736,
+   "coefficient": 0.8368905329127947,
+   "points_exact": 89.6474309291257,
+   "points": 90
+  },
+  {
+   "feature": "loan_percent_income",
+   "bin": "(0.15, 0.21]",
+   "woe": -0.24258269415349296,
+   "coefficient": 0.8368905329127947,
+   "points_exact": 80.81909441208404,
+   "points": 81
+  },
+  {
+   "feature": "loan_percent_income",
+   "bin": "(0.21, 0.25]",
+   "woe": -0.12281537355860218,
+   "coefficient": 0.8368905329127947,
+   "points_exact": 77.92700627930897,
+   "points": 78
+  },
+  {
+   "feature": "loan_percent_income",
+   "bin": "(0.25, 0.32]",
+   "woe": 0.6739204716905955,
+   "coefficient": 0.8368905329127947,
+   "points_exact": 58.68778249475339,
+   "points": 59
+  },
+  {
+   "feature": "loan_percent_income",
+   "bin": "> 0.32",
+   "woe": 2.1809962204667785,
+   "coefficient": 0.8368905329127947,
+   "points_exact": 22.295585803875504,
+   "points": 22
+  },
+  {
+   "feature": "loan_percent_income",
+   "bin": "(unseen value)",
+   "woe": 0.0,
+   "coefficient": 0.8368905329127947,
+   "points_exact": 74.96131511558495,
+   "points": 75
+  },
+  {
+   "feature": "person_income",
+   "bin": "<= 28800",
+   "woe": 1.159533013051759,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 50.24942831020512,
+   "points": 50
+  },
+  {
+   "feature": "person_income",
+   "bin": "(28800, 35000]",
+   "woe": 0.8847147015330832,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 56.10633702246442,
+   "points": 56
+  },
+  {
+   "feature": "person_income",
+   "bin": "(35000, 42000]",
+   "woe": 0.09686020824651917,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 72.89703710435884,
+   "points": 73
+  },
+  {
+   "feature": "person_income",
+   "bin": "(42000, 48996]",
+   "woe": 0.017203518978336444,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 74.59467491745212,
+   "points": 75
+  },
+  {
+   "feature": "person_income",
+   "bin": "(48996, 55000]",
+   "woe": -0.11030864443231253,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 77.31220526203438,
+   "points": 77
+  },
+  {
+   "feature": "person_income",
+   "bin": "(55000, 63000]",
+   "woe": -0.26992714947233193,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 80.71398372301283,
+   "points": 81
+  },
+  {
+   "feature": "person_income",
+   "bin": "(63000, 73000]",
+   "woe": -0.46521907882543667,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 84.876031718073,
+   "points": 85
+  },
+  {
+   "feature": "person_income",
+   "bin": "(73000, 85636.8]",
+   "woe": -0.6273441808250235,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 88.33123059885347,
+   "points": 88
+  },
+  {
+   "feature": "person_income",
+   "bin": "(85636.8, 110000]",
+   "woe": -0.9445412919690711,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 95.09131333677833,
+   "points": 95
+  },
+  {
+   "feature": "person_income",
+   "bin": "> 110000",
+   "woe": -1.02343986048242,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 96.77279413315247,
+   "points": 97
+  },
+  {
+   "feature": "person_income",
+   "bin": "(unseen value)",
+   "woe": 0.0,
+   "coefficient": 0.7386152215012848,
+   "points_exact": 74.96131511558495,
+   "points": 75
+  },
+  {
+   "feature": "person_home_ownership",
+   "bin": "OWN",
+   "woe": -1.2051154253279093,
+   "coefficient": 0.8826004187827919,
+   "points_exact": 105.65134484972535,
+   "points": 106
+  },
+  {
+   "feature": "person_home_ownership",
+   "bin": "MORTGAGE",
+   "woe": -0.6699315236401852,
+   "coefficient": 0.8826004187827919,
+   "points_exact": 92.02210277811186,
+   "points": 92
+  },
+  {
+   "feature": "person_home_ownership",
+   "bin": "RENT + OTHER",
+   "woe": 0.5072785184673356,
+   "coefficient": 0.8826004187827919,
+   "points_exact": 62.042724507538345,
+   "points": 62
+  },
+  {
+   "feature": "person_home_ownership",
+   "bin": "(unseen value)",
+   "woe": 0.0,
+   "coefficient": 0.8826004187827919,
+   "points_exact": 74.96131511558495,
+   "points": 75
+  },
+  {
+   "feature": "cb_person_default_on_file",
+   "bin": "N",
+   "woe": -0.20966716587743664,
+   "coefficient": 1.129808078972766,
+   "points_exact": 81.79633268608964,
+   "points": 82
+  },
+  {
+   "feature": "cb_person_default_on_file",
+   "bin": "Y",
+   "woe": 0.7569465025933754,
+   "coefficient": 1.129808078972766,
+   "points_exact": 50.28533581522004,
+   "points": 50
+  },
+  {
+   "feature": "cb_person_default_on_file",
+   "bin": "(unseen value)",
+   "woe": 0.0,
+   "coefficient": 1.129808078972766,
+   "points_exact": 74.96131511558495,
+   "points": 75
+  },
+  {
+   "feature": "loan_intent",
+   "bin": "VENTURE",
+   "woe": -0.4202944246667775,
+   "coefficient": 1.2513753195055437,
+   "points_exact": 90.13691085353233,
+   "points": 90
+  },
+  {
+   "feature": "loan_intent",
+   "bin": "EDUCATION",
+   "woe": -0.30303850789342324,
+   "coefficient": 1.2513753195055437,
+   "points_exact": 85.90314450689183,
+   "points": 86
+  },
+  {
+   "feature": "loan_intent",
+   "bin": "PERSONAL",
+   "woe": -0.13658187886746692,
+   "coefficient": 1.2513753195055437,
+   "points_exact": 79.89288512264675,
+   "points": 80
+  },
+  {
+   "feature": "loan_intent",
+   "bin": "MEDICAL",
+   "woe": 0.26015757642228027,
+   "coefficient": 1.2513753195055437,
+   "points_exact": 65.567790062097,
+   "points": 66
+  },
+  {
+   "feature": "loan_intent",
+   "bin": "HOMEIMPROVEMENT",
+   "woe": 0.2814905542068174,
+   "coefficient": 1.2513753195055437,
+   "points_exact": 64.79751896701546,
+   "points": 65
+  },
+  {
+   "feature": "loan_intent",
+   "bin": "DEBTCONSOLIDATION",
+   "woe": 0.3337752407867295,
+   "coefficient": 1.2513753195055437,
+   "points_exact": 62.9096726853259,
+   "points": 63
+  },
+  {
+   "feature": "loan_intent",
+   "bin": "(unseen value)",
+   "woe": 0.0,
+   "coefficient": 1.2513753195055437,
+   "points_exact": 74.96131511558495,
+   "points": 75
+  },
+  {
+   "feature": "loan_amnt",
+   "bin": "<= 8000",
+   "woe": -0.19466736620005176,
+   "coefficient": 0.7680457337963008,
+   "points_exact": 79.27536108771255,
+   "points": 79
+  },
+  {
+   "feature": "loan_amnt",
+   "bin": "(8000, 10000]",
+   "woe": -0.11916405475115811,
+   "coefficient": 0.7680457337963008,
+   "points_exact": 77.60212348761239,
+   "points": 78
+  },
+  {
+   "feature": "loan_amnt",
+   "bin": "(10000, 12000]",
+   "woe": -0.07729878194881727,
+   "coefficient": 0.7680457337963008,
+   "points_exact": 76.67434234467876,
+   "points": 77
+  },
+  {
+   "feature": "loan_amnt",
+   "bin": "(12000, 14500]",
+   "woe": 0.22512651602687608,
+   "coefficient": 0.7680457337963008,
+   "points_exact": 69.97226040835274,
+   "points": 70
+  },
+  {
+   "feature": "loan_amnt",
+   "bin": "(14500, 18695]",
+   "woe": 0.3280098879390322,
+   "coefficient": 0.7680457337963008,
+   "points_exact": 67.69225012794229,
+   "points": 68
+  },
+  {
+   "feature": "loan_amnt",
+   "bin": "> 18695",
+   "woe": 0.6095295242435604,
+   "coefficient": 0.7680457337963008,
+   "points_exact": 61.453460972977815,
+   "points": 61
+  },
+  {
+   "feature": "loan_amnt",
+   "bin": "(unseen value)",
+   "woe": 0.0,
+   "coefficient": 0.7680457337963008,
+   "points_exact": 74.96131511558495,
+   "points": 75
+  },
+  {
+   "feature": "person_emp_length",
+   "bin": "<= 0",
+   "woe": 0.3761617667432854,
+   "coefficient": 0.39479870965562647,
+   "points_exact": 70.67627481542647,
+   "points": 71
+  },
+  {
+   "feature": "person_emp_length",
+   "bin": "(0, 1]",
+   "woe": 0.258910453644415,
+   "coefficient": 0.39479870965562647,
+   "points_exact": 72.01194113320523,
+   "points": 72
+  },
+  {
+   "feature": "person_emp_length",
+   "bin": "(1, 2]",
+   "woe": 0.17394999637699446,
+   "coefficient": 0.39479870965562647,
+   "points_exact": 72.97976672181494,
+   "points": 73
+  },
+  {
+   "feature": "person_emp_length",
+   "bin": "(2, 4]",
+   "woe": -0.06956194024544346,
+   "coefficient": 0.39479870965562647,
+   "points_exact": 75.7537287622179,
+   "points": 76
+  },
+  {
+   "feature": "person_emp_length",
+   "bin": "(4, 6]",
+   "woe": -0.1856748057989402,
+   "coefficient": 0.39479870965562647,
+   "points_exact": 77.07642647435188,
+   "points": 77
+  },
+  {
+   "feature": "person_emp_length",
+   "bin": "(6, 8]",
+   "woe": -0.20934900292182207,
+   "coefficient": 0.39479870965562647,
+   "points_exact": 77.34611068395066,
+   "points": 77
+  },
+  {
+   "feature": "person_emp_length",
+   "bin": "(8, 10]",
+   "woe": -0.2805947050726141,
+   "coefficient": 0.39479870965562647,
+   "points_exact": 78.15770487538687,
+   "points": 78
+  },
+  {
+   "feature": "person_emp_length",
+   "bin": "> 10",
+   "woe": -0.3873567346131684,
+   "coefficient": 0.39479870965562647,
+   "points_exact": 79.37388269980728,
+   "points": 79
+  },
+  {
+   "feature": "person_emp_length",
+   "bin": "Missing",
+   "woe": 0.587104527137195,
+   "coefficient": 0.39479870965562647,
+   "points_exact": 68.27332398621193,
+   "points": 68
+  },
+  {
+   "feature": "person_emp_length",
+   "bin": "(unseen value)",
+   "woe": 0.0,
+   "coefficient": 0.39479870965562647,
+   "points_exact": 74.96131511558495,
+   "points": 75
+  }
+ ]
+}

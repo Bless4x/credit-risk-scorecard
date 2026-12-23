@@ -1,0 +1,11 @@
+[project]
+name = "credit-risk-scorecard"
+version = "1.0.0"
+description = "Explainable credit risk scorecard: WoE logistic regression with AUC, KS and reason codes."
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Blessed Masai" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

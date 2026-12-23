@@ -1,0 +1,15 @@
+# data is downloaded, never committed
+data/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.log
+.ipynb_checkpoints/
+.vscode/
+.idea/
+kaggle.json
+access_token
